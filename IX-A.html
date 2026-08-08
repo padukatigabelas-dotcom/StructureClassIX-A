@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Struktur Organisasi Kelas IX-A</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root{
+    --ink:#1e2a1f;
+    --paper:#f6f2e7;
+    --line:#c8bfa5;
+    --moss:#4c6b4f;
+    --moss-dark:#2f4a34;
+    --clay:#b5622f;
+    --gold:#c99a3d;
+    --card:#fffdf7;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:
+      radial-gradient(circle at 15% 10%, rgba(76,107,79,0.08), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(181,98,47,0.07), transparent 45%),
+      var(--paper);
+    min-height:100vh;
+    font-family:'Space Grotesk', sans-serif;
+    color:var(--ink);
+    padding:56px 20px 90px;
+    overflow-x:hidden;
+  }
+
+  .wrap{
+    max-width:980px;
+    margin:0 auto;
+  }
+
+  /* ---------- Header ---------- */
+  .eyebrow{
+    text-align:center;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--moss);
+    font-weight:600;
+    opacity:0;
+    animation:riseIn .7s ease forwards;
+    animation-delay:.05s;
+  }
+
+  h1{
+    text-align:center;
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-size:clamp(32px, 6vw, 52px);
+    margin:10px 0 6px;
+    color:var(--moss-dark);
+    letter-spacing:-0.01em;
+    opacity:0;
+    animation:riseIn .8s ease forwards;
+    animation-delay:.15s;
+  }
+
+  .sub{
+    text-align:center;
+    color:#6b6152;
+    font-size:14.5px;
+    margin-bottom:44px;
+    opacity:0;
+    animation:riseIn .8s ease forwards;
+    animation-delay:.28s;
+  }
+
+  .sub strong{color:var(--clay); font-weight:600;}
+
+  @keyframes riseIn{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* ---------- Tree ---------- */
+  .tree{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    position:relative;
+  }
+
+  .node{
+    opacity:0;
+    transform:translateY(24px) scale(.94);
+    animation:popIn .65s cubic-bezier(.2,.9,.25,1.15) forwards;
+  }
+
+  @keyframes popIn{
+    to{opacity:1; transform:translateY(0) scale(1);}
+  }
+
+  .card{
+    background:var(--card);
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    padding:18px 24px;
+    text-align:center;
+    box-shadow:0 3px 0 var(--line), 0 14px 30px -18px rgba(30,42,31,0.35);
+    position:relative;
+    min-width:210px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 6px 0 var(--gold), 0 20px 34px -16px rgba(30,42,31,0.4);
+  }
+
+  .role{
+    font-size:10.5px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--clay);
+    margin-bottom:6px;
+  }
+
+  .name{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:18px;
+    color:var(--moss-dark);
+    line-height:1.25;
+  }
+
+  .badge{
+    position:absolute;
+    top:-12px; left:50%;
+    transform:translateX(-50%);
+    background:var(--moss);
+    color:var(--paper);
+    font-size:16px;
+    width:30px; height:30px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 3px 8px rgba(0,0,0,.2);
+  }
+
+  /* connecting lines */
+  .connector{
+    width:2px;
+    background:var(--line);
+    margin:0 auto;
+    transform-origin:top;
+    transform:scaleY(0);
+    animation:growLine .5s ease forwards;
+  }
+  @keyframes growLine{ to{transform:scaleY(1);} }
+
+  .row{
+    display:flex;
+    justify-content:center;
+    gap:36px;
+    flex-wrap:wrap;
+    position:relative;
+  }
+
+  .row::before{
+    content:"";
+    position:absolute;
+    top:-1px;
+    left:50%;
+    transform:translateX(-50%);
+    height:2px;
+    background:var(--line);
+    opacity:0;
+  }
+
+  .row.line4::before{ width:0; animation:growH4 .5s ease forwards .05s; }
+  @keyframes growH4{ from{width:0; opacity:0;} to{width:82%; opacity:1;} }
+
+  .stub{
+    width:2px;
+    height:26px;
+    background:var(--line);
+    margin:0 auto;
+  }
+
+  .group-label{
+    text-align:center;
+    font-size:10px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:#a89a7d;
+    font-weight:600;
+    margin-bottom:4px;
+    opacity:0;
+    animation:riseIn .6s ease forwards;
+  }
+
+  /* footer */
+  .footer{
+    text-align:center;
+    margin-top:56px;
+    font-size:12px;
+    color:#8a8272;
+    opacity:0;
+    animation:riseIn .8s ease forwards;
+    animation-delay:2.3s;
+    letter-spacing:.05em;
+  }
+
+  .footer span{color:var(--moss); font-weight:600;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01s !important; animation-delay:0s !important; transform:none !important;}
+  }
+
+  @media (max-width:700px){
+    .row{gap:20px;}
+    .card{min-width:150px; padding:14px 14px;}
+    .name{font-size:15px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Tahun Ajaran 2026 / 2027</div>
+  <h1>Struktur Organisasi</h1>
+  <div class="sub">Kelas <strong>IX&nbsp;-&nbsp;A</strong></div>
+
+  <div class="tree">
+
+    <!-- Ketua Kelas -->
+    <div class="node" style="animation-delay:.4s">
+      <div class="card">
+        <div class="badge">★</div>
+        <div class="role">Ketua Kelas</div>
+        <div class="name">Agan Maulana</div>
+      </div>
+    </div>
+
+    <div class="connector" style="height:30px; animation-delay:.75s"></div>
+
+    <!-- Wakil Ketua -->
+    <div class="node" style="animation-delay:.85s">
+      <div class="card">
+        <div class="role">Wakil Ketua Kelas</div>
+        <div class="name">Jesica Adianti</div>
+      </div>
+    </div>
+
+    <div class="connector" style="height:30px; animation-delay:1.2s"></div>
+
+    <!-- baris Sekretaris & Bendahara -->
+    <div class="row line4">
+      <div style="display:flex; flex-direction:column; align-items:center;">
+        <div class="stub" style="animation-delay:1.3s"></div>
+        <div class="node" style="animation-delay:1.35s">
+          <div class="card">
+            <div class="role">Sekretaris 1</div>
+            <div class="name">Kasih Maulida</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center;">
+        <div class="stub" style="animation-delay:1.3s"></div>
+        <div class="node" style="animation-delay:1.5s">
+          <div class="card">
+            <div class="role">Sekretaris 2</div>
+            <div class="name">Niya Rahayu</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center;">
+        <div class="stub" style="animation-delay:1.3s"></div>
+        <div class="node" style="animation-delay:1.65s">
+          <div class="card">
+            <div class="role">Bendahara 1</div>
+            <div class="name">Chika Rahmatu Sa'adah</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center;">
+        <div class="stub" style="animation-delay:1.3s"></div>
+        <div class="node" style="animation-delay:1.8s">
+          <div class="card">
+            <div class="role">Bendahara 2</div>
+            <div class="name">Nayla</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">Disusun dengan kekompakan &nbsp;<span>·</span>&nbsp; Kelas IX-A</div>
+
+</div>
+</body>
+</html>
