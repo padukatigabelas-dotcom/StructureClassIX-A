@@ -2,20 +2,21 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Struktur Organisasi Kelas IX-A</title>
+<title>Struktur Kelas IX-A — Autumn</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@400;500;600&display=swap');
 
   :root{
-    --ink:#1e2a1f;
-    --paper:#f6f2e7;
-    --line:#c8bfa5;
-    --moss:#4c6b4f;
-    --moss-dark:#2f4a34;
-    --clay:#b5622f;
-    --gold:#c99a3d;
-    --card:#fffdf7;
+    --parchment:#ede0c4;
+    --parchment-deep:#e3d2a8;
+    --ink:#3d2b1f;
+    --rust:#a0522d;
+    --burnt:#8b3a1e;
+    --pumpkin:#c9752b;
+    --gold:#b8860b;
+    --brown-dark:#4a2f1c;
+    --leaf-line:#a3742b;
   }
 
   *{box-sizing:border-box;}
@@ -23,58 +24,158 @@
 
   body{
     background:
-      radial-gradient(circle at 15% 10%, rgba(76,107,79,0.08), transparent 45%),
-      radial-gradient(circle at 85% 90%, rgba(181,98,47,0.07), transparent 45%),
-      var(--paper);
+      radial-gradient(ellipse at 10% 0%, rgba(160,82,45,0.18), transparent 55%),
+      radial-gradient(ellipse at 95% 15%, rgba(184,134,11,0.14), transparent 50%),
+      radial-gradient(ellipse at 50% 100%, rgba(139,58,30,0.16), transparent 55%),
+      var(--parchment);
     min-height:100vh;
-    font-family:'Space Grotesk', sans-serif;
+    font-family:'EB Garamond', serif;
     color:var(--ink);
-    padding:56px 20px 90px;
+    padding:56px 20px 100px;
     overflow-x:hidden;
+    position:relative;
+  }
+
+  /* subtle paper texture via layered noise-like gradients */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(139,90,43,0.035) 0px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(90deg, rgba(139,90,43,0.02) 0px, transparent 1px, transparent 3px);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* Falling leaves */
+  .leaf{
+    position:fixed;
+    top:-40px;
+    font-size:22px;
+    opacity:0;
+    z-index:0;
+    animation:fall linear infinite, sway ease-in-out infinite alternate;
+    filter:drop-shadow(0 2px 2px rgba(74,47,28,0.25));
+  }
+  @keyframes fall{
+    0%{ transform:translateY(-10vh) rotate(0deg); opacity:0; }
+    8%{ opacity:.85; }
+    92%{ opacity:.75; }
+    100%{ transform:translateY(110vh) rotate(340deg); opacity:0; }
+  }
+  @keyframes sway{
+    from{ margin-left:-40px; }
+    to{ margin-left:40px; }
   }
 
   .wrap{
-    max-width:980px;
+    max-width:1000px;
     margin:0 auto;
+    position:relative;
+    z-index:1;
   }
+
+  /* ---------- Ornamental frame ---------- */
+  .frame{
+    border:2px solid var(--rust);
+    border-radius:4px;
+    padding:44px 28px 56px;
+    background:linear-gradient(160deg, rgba(255,250,235,0.55), rgba(237,224,196,0.25));
+    box-shadow:
+      0 0 0 6px var(--parchment),
+      0 0 0 7px rgba(160,82,45,0.4),
+      0 20px 50px -25px rgba(74,47,28,0.5);
+    position:relative;
+    opacity:0;
+    animation:fadeFrame 1s ease forwards;
+  }
+  @keyframes fadeFrame{ to{opacity:1;} }
+
+  .corner{
+    position:absolute;
+    width:26px; height:26px;
+    border:2px solid var(--rust);
+    opacity:.8;
+  }
+  .corner.tl{ top:-2px; left:-2px; border-right:none; border-bottom:none; }
+  .corner.tr{ top:-2px; right:-2px; border-left:none; border-bottom:none; }
+  .corner.bl{ bottom:-2px; left:-2px; border-right:none; border-top:none; }
+  .corner.br{ bottom:-2px; right:-2px; border-left:none; border-top:none; }
 
   /* ---------- Header ---------- */
   .eyebrow{
     text-align:center;
-    letter-spacing:0.35em;
+    letter-spacing:0.4em;
     text-transform:uppercase;
     font-size:11px;
-    color:var(--moss);
+    color:var(--rust);
     font-weight:600;
+    font-family:'EB Garamond', serif;
     opacity:0;
-    animation:riseIn .7s ease forwards;
-    animation-delay:.05s;
+    animation:riseIn .8s ease forwards;
+    animation-delay:.1s;
+  }
+
+  .ornament{
+    text-align:center;
+    color:var(--gold);
+    font-size:18px;
+    margin:8px 0;
+    opacity:0;
+    animation:riseIn .8s ease forwards;
+    animation-delay:.2s;
+    letter-spacing:.5em;
   }
 
   h1{
     text-align:center;
-    font-family:'Fraunces', serif;
+    font-family:'Playfair Display', serif;
     font-weight:900;
-    font-size:clamp(32px, 6vw, 52px);
-    margin:10px 0 6px;
-    color:var(--moss-dark);
-    letter-spacing:-0.01em;
+    font-style:italic;
+    font-size:clamp(30px, 6vw, 50px);
+    margin:6px 0 8px;
+    color:var(--burnt);
+    letter-spacing:0;
     opacity:0;
-    animation:riseIn .8s ease forwards;
-    animation-delay:.15s;
+    animation:riseIn .9s ease forwards;
+    animation-delay:.3s;
+    text-shadow:0 2px 0 rgba(184,134,11,0.15);
   }
 
   .sub{
     text-align:center;
-    color:#6b6152;
-    font-size:14.5px;
-    margin-bottom:44px;
+    color:var(--brown-dark);
+    font-size:16px;
+    margin-bottom:12px;
     opacity:0;
-    animation:riseIn .8s ease forwards;
-    animation-delay:.28s;
+    animation:riseIn .9s ease forwards;
+    animation-delay:.42s;
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
   }
 
-  .sub strong{color:var(--clay); font-weight:600;}
+  .sub strong{ color:var(--pumpkin); font-size:19px; }
+
+  .divider{
+    width:120px;
+    height:2px;
+    margin:18px auto 40px;
+    background:linear-gradient(90deg, transparent, var(--rust), transparent);
+    opacity:0;
+    animation:riseIn .8s ease forwards;
+    animation-delay:.55s;
+    position:relative;
+  }
+  .divider::after{
+    content:"❦";
+    position:absolute;
+    left:50%; top:50%;
+    transform:translate(-50%,-52%);
+    background:var(--parchment);
+    padding:0 10px;
+    color:var(--gold);
+    font-size:15px;
+  }
 
   @keyframes riseIn{
     from{opacity:0; transform:translateY(14px);}
@@ -100,56 +201,77 @@
   }
 
   .card{
-    background:var(--card);
-    border:1.5px solid var(--line);
-    border-radius:14px;
-    padding:18px 24px;
+    background:linear-gradient(160deg, #fbf3df 0%, #f0e0bc 100%);
+    border:1.5px solid var(--leaf-line);
+    border-radius:6px;
+    padding:18px 26px;
     text-align:center;
-    box-shadow:0 3px 0 var(--line), 0 14px 30px -18px rgba(30,42,31,0.35);
+    box-shadow:
+      0 3px 0 var(--rust),
+      0 14px 26px -16px rgba(74,47,28,0.45),
+      inset 0 0 0 1px rgba(255,250,235,0.5);
     position:relative;
-    min-width:210px;
+    min-width:220px;
     transition:transform .25s ease, box-shadow .25s ease;
   }
 
   .card:hover{
-    transform:translateY(-4px);
-    box-shadow:0 6px 0 var(--gold), 0 20px 34px -16px rgba(30,42,31,0.4);
+    transform:translateY(-4px) rotate(-0.3deg);
+    box-shadow:
+      0 6px 0 var(--gold),
+      0 20px 32px -16px rgba(74,47,28,0.5),
+      inset 0 0 0 1px rgba(255,250,235,0.6);
+  }
+
+  .card.wali{
+    background:linear-gradient(160deg, #fdf6e6 0%, #ecd6a3 100%);
+    border-color:var(--gold);
+    min-width:280px;
+    box-shadow:
+      0 3px 0 var(--gold),
+      0 16px 30px -16px rgba(74,47,28,0.5),
+      inset 0 0 0 1px rgba(255,250,235,0.6);
   }
 
   .role{
     font-size:10.5px;
-    letter-spacing:.22em;
+    letter-spacing:.24em;
     text-transform:uppercase;
     font-weight:700;
-    color:var(--clay);
+    color:var(--burnt);
     margin-bottom:6px;
+    font-family:'EB Garamond', serif;
   }
 
   .name{
-    font-family:'Fraunces', serif;
+    font-family:'Playfair Display', serif;
     font-weight:700;
-    font-size:18px;
-    color:var(--moss-dark);
-    line-height:1.25;
+    font-size:19px;
+    color:var(--brown-dark);
+    line-height:1.28;
   }
+
+  .card.wali .name{ font-size:20px; }
 
   .badge{
     position:absolute;
-    top:-12px; left:50%;
+    top:-14px; left:50%;
     transform:translateX(-50%);
-    background:var(--moss);
-    color:var(--paper);
+    background:var(--rust);
+    color:#fdf3df;
     font-size:16px;
     width:30px; height:30px;
     border-radius:50%;
     display:flex; align-items:center; justify-content:center;
-    box-shadow:0 3px 8px rgba(0,0,0,.2);
+    box-shadow:0 3px 8px rgba(74,47,28,.35), 0 0 0 3px var(--parchment);
   }
+
+  .badge.gold{ background:var(--gold); }
 
   /* connecting lines */
   .connector{
     width:2px;
-    background:var(--line);
+    background:linear-gradient(var(--rust), var(--leaf-line));
     margin:0 auto;
     transform-origin:top;
     transform:scaleY(0);
@@ -160,7 +282,7 @@
   .row{
     display:flex;
     justify-content:center;
-    gap:36px;
+    gap:34px;
     flex-wrap:wrap;
     position:relative;
   }
@@ -172,134 +294,156 @@
     left:50%;
     transform:translateX(-50%);
     height:2px;
-    background:var(--line);
+    background:var(--leaf-line);
     opacity:0;
   }
 
   .row.line4::before{ width:0; animation:growH4 .5s ease forwards .05s; }
-  @keyframes growH4{ from{width:0; opacity:0;} to{width:82%; opacity:1;} }
+  @keyframes growH4{ from{width:0; opacity:0;} to{width:84%; opacity:1;} }
 
   .stub{
     width:2px;
     height:26px;
-    background:var(--line);
+    background:var(--leaf-line);
     margin:0 auto;
-  }
-
-  .group-label{
-    text-align:center;
-    font-size:10px;
-    letter-spacing:.2em;
-    text-transform:uppercase;
-    color:#a89a7d;
-    font-weight:600;
-    margin-bottom:4px;
-    opacity:0;
-    animation:riseIn .6s ease forwards;
   }
 
   /* footer */
   .footer{
     text-align:center;
-    margin-top:56px;
-    font-size:12px;
-    color:#8a8272;
+    margin-top:52px;
+    font-size:13px;
+    color:var(--rust);
     opacity:0;
     animation:riseIn .8s ease forwards;
-    animation-delay:2.3s;
-    letter-spacing:.05em;
+    animation-delay:2.65s;
+    letter-spacing:.06em;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
   }
 
-  .footer span{color:var(--moss); font-weight:600;}
+  .footer span{ color:var(--gold); font-weight:600; font-style:normal;}
 
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.01s !important; animation-delay:0s !important; transform:none !important;}
+    .leaf{display:none;}
   }
 
   @media (max-width:700px){
-    .row{gap:20px;}
+    .row{gap:18px;}
     .card{min-width:150px; padding:14px 14px;}
+    .card.wali{min-width:220px;}
     .name{font-size:15px;}
+    .frame{padding:36px 14px 48px;}
   }
 </style>
 </head>
 <body>
+
+<!-- falling leaves -->
+<div class="leaf" style="left:6%; animation-duration:11s, 3.5s; animation-delay:0s, 0s;">🍁</div>
+<div class="leaf" style="left:18%; animation-duration:14s, 4s; animation-delay:2s, .3s;">🍂</div>
+<div class="leaf" style="left:32%; animation-duration:12s, 3.2s; animation-delay:5s, .6s; font-size:18px;">🍁</div>
+<div class="leaf" style="left:48%; animation-duration:16s, 4.5s; animation-delay:1s, 0s; font-size:26px;">🍂</div>
+<div class="leaf" style="left:62%; animation-duration:13s, 3.8s; animation-delay:3.5s, .4s;">🍁</div>
+<div class="leaf" style="left:76%; animation-duration:15s, 4.2s; animation-delay:6s, .2s; font-size:20px;">🍂</div>
+<div class="leaf" style="left:88%; animation-duration:12.5s, 3.6s; animation-delay:4s, .5s;">🍁</div>
+<div class="leaf" style="left:95%; animation-duration:17s, 4.8s; animation-delay:.5s, .1s; font-size:24px;">🍂</div>
+
 <div class="wrap">
+  <div class="frame">
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
 
-  <div class="eyebrow">Tahun Ajaran 2026 / 2027</div>
-  <h1>Struktur Organisasi</h1>
-  <div class="sub">Kelas <strong>IX&nbsp;-&nbsp;A</strong></div>
+    <div class="eyebrow">Tahun Ajaran 2026 / 2027</div>
+    <div class="ornament">— ✦ —</div>
+    <h1>Struktur Kelas</h1>
+    <div class="sub">Kelas <strong>IX&nbsp;-&nbsp;A</strong></div>
+    <div class="divider"></div>
 
-  <div class="tree">
+    <div class="tree">
 
-    <!-- Ketua Kelas -->
-    <div class="node" style="animation-delay:.4s">
-      <div class="card">
-        <div class="badge">★</div>
-        <div class="role">Ketua Kelas</div>
-        <div class="name">Agan Maulana</div>
+      <!-- Wali Kelas -->
+      <div class="node" style="animation-delay:.7s">
+        <div class="card wali">
+          <div class="badge gold">✦</div>
+          <div class="role">Wali Kelas</div>
+          <div class="name">Ibu Lilis Hikmatunnisa, S.Pd.</div>
+        </div>
       </div>
+
+      <div class="connector" style="height:30px; animation-delay:1.05s"></div>
+
+      <!-- Ketua Kelas -->
+      <div class="node" style="animation-delay:1.15s">
+        <div class="card">
+          <div class="badge">★</div>
+          <div class="role">Ketua Kelas</div>
+          <div class="name">Agan Maulana</div>
+        </div>
+      </div>
+
+      <div class="connector" style="height:30px; animation-delay:1.5s"></div>
+
+      <!-- Wakil Ketua -->
+      <div class="node" style="animation-delay:1.6s">
+        <div class="card">
+          <div class="role">Wakil Ketua Kelas</div>
+          <div class="name">Jesica Adianti</div>
+        </div>
+      </div>
+
+      <div class="connector" style="height:30px; animation-delay:1.95s"></div>
+
+      <!-- baris Sekretaris & Bendahara -->
+      <div class="row line4">
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="stub" style="animation-delay:2.05s"></div>
+          <div class="node" style="animation-delay:2.1s">
+            <div class="card">
+              <div class="role">Sekretaris 1</div>
+              <div class="name">Lidya Kasih</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="stub" style="animation-delay:2.05s"></div>
+          <div class="node" style="animation-delay:2.25s">
+            <div class="card">
+              <div class="role">Sekretaris 2</div>
+              <div class="name">Niya Rahayu</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="stub" style="animation-delay:2.05s"></div>
+          <div class="node" style="animation-delay:2.4s">
+            <div class="card">
+              <div class="role">Bendahara 1</div>
+              <div class="name">Chika Rahmatu Sa'adah</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="stub" style="animation-delay:2.05s"></div>
+          <div class="node" style="animation-delay:2.55s">
+            <div class="card">
+              <div class="role">Bendahara 2</div>
+              <div class="name">Nayla</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
 
-    <div class="connector" style="height:30px; animation-delay:.75s"></div>
-
-    <!-- Wakil Ketua -->
-    <div class="node" style="animation-delay:.85s">
-      <div class="card">
-        <div class="role">Wakil Ketua Kelas</div>
-        <div class="name">Jesica Adianti</div>
-      </div>
-    </div>
-
-    <div class="connector" style="height:30px; animation-delay:1.2s"></div>
-
-    <!-- baris Sekretaris & Bendahara -->
-    <div class="row line4">
-      <div style="display:flex; flex-direction:column; align-items:center;">
-        <div class="stub" style="animation-delay:1.3s"></div>
-        <div class="node" style="animation-delay:1.35s">
-          <div class="card">
-            <div class="role">Sekretaris 1</div>
-            <div class="name">Kasih Maulida</div>
-          </div>
-        </div>
-      </div>
-
-      <div style="display:flex; flex-direction:column; align-items:center;">
-        <div class="stub" style="animation-delay:1.3s"></div>
-        <div class="node" style="animation-delay:1.5s">
-          <div class="card">
-            <div class="role">Sekretaris 2</div>
-            <div class="name">Niya Rahayu</div>
-          </div>
-        </div>
-      </div>
-
-      <div style="display:flex; flex-direction:column; align-items:center;">
-        <div class="stub" style="animation-delay:1.3s"></div>
-        <div class="node" style="animation-delay:1.65s">
-          <div class="card">
-            <div class="role">Bendahara 1</div>
-            <div class="name">Chika Rahmatu Sa'adah</div>
-          </div>
-        </div>
-      </div>
-
-      <div style="display:flex; flex-direction:column; align-items:center;">
-        <div class="stub" style="animation-delay:1.3s"></div>
-        <div class="node" style="animation-delay:1.8s">
-          <div class="card">
-            <div class="role">Bendahara 2</div>
-            <div class="name">Nayla</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
+    <div class="footer">— Disusun dengan kehangatan musim gugur &nbsp;<span>❦</span>&nbsp; Kelas IX-A —</div>
   </div>
-
-  <div class="footer">Disusun dengan kekompakan &nbsp;<span>·</span>&nbsp; Kelas IX-A</div>
-
 </div>
 </body>
 </html>
